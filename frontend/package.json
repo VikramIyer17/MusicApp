@@ -1,0 +1,19 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "This folder contains the React frontend for the project. It handles the user interface, routing, form handling, and all client-side interactions. The frontend communicates with the backend through API calls and is built using modern tooling such as React, Vite, and Tailwind.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git.las.iastate.edu/se-coms-3190/fall-2025/final-project/MS_6"
+  },
+  "author": "Ethan Worlton",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "react-bootstrap": "^2.10.10"
+  }
+}
