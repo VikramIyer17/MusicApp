@@ -13,9 +13,11 @@ function Details() {
   const [error, setError] = useState(null);
 
   const admin = searchParams.get("admin") === "true";
+  var songId = 0;
 
   useEffect(() => {
     const id = searchParams.get("id");
+    songId = id;
     if (!id) {
       setError("No song ID provided");
       setLoading(false);
@@ -117,21 +119,23 @@ function Details() {
         </Row>
       </Container>
       {admin && (
-        <>
-          <Container className="d-flex justify-content-end">
-            <Button className="mt-3 ms-auto" variant="primary" href="/home">
-              Edit Reviews
-            </Button>
-          </Container>
-          <Container className="d-flex justify-content-end">
-            <Button className="mt-3 ms-auto" variant="primary" href="/home">
-              Cycle Reviews
-            </Button>
-          </Container>
-        </>
+        <Container className="d-flex justify-content-end">
+          <Button className="mt-3 ms-auto" variant="primary" href="/home">
+            Edit Reviews
+          </Button>
+        </Container>
       )}
       <Container className="d-flex justify-content-end">
-        <Button className="mt-3 ms-auto" variant="primary" href="/details?id=2">
+        <Button className="mt-3 ms-auto" variant="primary" href="/home">
+          Cycle Reviews
+        </Button>
+      </Container>
+      <Container className="d-flex justify-content-end">
+        <Button
+          className="mt-3 ms-auto"
+          variant="primary"
+          href={`/details?id=${parseInt(songId) + 1}`}
+        >
           Next Song
         </Button>
       </Container>
