@@ -1,0 +1,72 @@
+/* Page container */
+.music-profile-container {
+    background: linear-gradient(160deg, #121212, #1a1a1a, #000);
+    min-height: 100vh;
+    padding: 40px;
+    color: white;
+    font-family: "Inter", sans-serif;
+}
+
+/* Header */
+.music-profile-header {
+    margin-bottom: 40px;
+}
+.music-profile-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+}
+.music-profile-header p {
+    color: #b3b3b3;
+    font-size: 18px;
+}
+
+/* Glass card */
+.music-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.music-card h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+
+/* Info rows */
+.music-info .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.info-row span {
+    color: #b3b3b3;
+}
+
+/* Activity section */
+.music-section h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.music-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.music-section ul li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #ddd;
+}
+
+/* Hover effect */
+.music-card:hover,
+.music-section ul li:hover {
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+}
