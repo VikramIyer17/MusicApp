@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Break My Stride",
+    "artist": "Mathew Wilder",
+    "year": 1983,
+    "genre": "80's Pop",
+    "image": "https://i.scdn.co/image/ab67616d0000b2739824c6e084b02d24b2e22e94",
+    "description": "This song is part of Mathew Wilder's album 'I Don't Speak the Language'.",
+    "link": "https://www.youtube.com/watch?v=B4c_SkROzzo&list=PLj6g5m5v712xVRnQQjLSofImjL7k3FC5M&index=10"
+  },
+  {
+    "id": 2,
+    "title": "Blue (daba dee)",
+    "artist": "Eiffel 65",
+    "year": 1998,
+    "genre": "EDM",
+    "image": "https://cdn-images.dzcdn.net/images/cover/03aaa3268500f38fe03588f7b25522dd/0x1900-000000-80-0-0.jpg",
+    "description": "This song released in Italy in 1998, becoming internationally famous in 1999. It's part of the album 'Europop'.",
+    "link": "https://www.youtube.com/watch?v=68ugkg9RePc&list=PLj6g5m5v712xVRnQQjLSofImjL7k3FC5M&index=152"
+  },
+  {
+    "id": 3,
+    "title": "Sunflower",
+    "artist": "Post Malone + Swae Lee",
+    "year": 2018,
+    "genre": "Hip Hop",
+    "image": "https://i.redd.it/v9lw1bsbyj461.png",
+    "description": "This song is part of the soundtrack for the movie 'Spider-Man: Into the Spider-Verse'. Later, it was added into the album 'Hollywood's Bleeding' by Post Malone.",
+    "link": "https://www.youtube.com/watch?v=ApXoWvfEYVU&list=PLj6g5m5v712xVRnQQjLSofImjL7k3FC5M&index=166"
+  }
+]
