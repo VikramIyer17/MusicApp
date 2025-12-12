@@ -19,20 +19,82 @@ const url = "mongodb://127.0.0.1:27017";
 const dbName = "secoms3190";
 const client = new MongoClient(url);
 const db = client.db(dbName);
+await client.connect();
+
+app.get("/details", async (req, res) => {
+  try {
+    console.log("Connected to the MongoDB collection for GET all songs");
+    const query = {};
+    const route = await db.collection("songs").find(query).toArray();
+    console.log(route);
+    return res.status(200).json(route);
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
 
 app.get("/details/:id", async (req, res) => {
-  await client.connect();
-  console.log("Connected to the MongoDB collection for GET");
-  const query = { id: parseInt(req.params.id) };
-  const result = await db.collection("songs").findOne(query);
-  console.log(result);
+  try {
+    console.log("Connected to the MongoDB collection for GET");
+    const id = req.params.id;
 
-  if (!result) {
-    res.status(404);
-    res.send({ error: "There was no song found with that id!" });
-    return;
+    if (!id || isNaN(parseInt(id)) || parseInt(id) <= 0) {
+      return res.status(400).json({ error: "Invalid ID" });
+    }
+
+    const query = { id: parseInt(id) };
+    const result = await db.collection("songs").findOne(query);
+    console.log(result);
+
+    if (!result) {
+      res.status(404).send({ error: "There was no song found with that id!" });
+      return;
+    }
+
+    res.status(200).send(result);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
+});
 
-  res.status(200);
-  res.send(result);
+app.put("/details/:id", async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+
+    console.log("Connected to the MongoDB collection for UPDATE");
+
+    if (!id || isNaN(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid ID" });
+    }
+
+    if (!req.body || Object.keys(req.body).length === 0) {
+      return res.status(400).json({ error: "No data received for update" });
+    }
+
+    const { title, artist, year, genre, image, description, link } = req.body;
+
+    const updateData = {};
+    if (title !== undefined) updateData.title = title;
+    if (artist !== undefined) updateData.artist = artist;
+    if (year !== undefined) updateData.year = year;
+    if (genre !== undefined) updateData.genre = genre;
+    if (image !== undefined) updateData.image = image;
+    if (description !== undefined) updateData.description = description;
+    if (link !== undefined) updateData.link = link;
+
+    const result = await db
+      .collection("songs")
+      .updateOne({ id: id }, { $set: updateData });
+
+    if (result.matchedCount === 0) {
+      return res.status(404).json({ error: "No such song found" });
+    }
+
+    const updatedSong = await db.collection("songs").findOne({ id: id });
+    return res
+      .status(200)
+      .json({ message: "Song updated successfully", song: updatedSong });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
 });
