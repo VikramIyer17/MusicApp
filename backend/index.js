@@ -19,15 +19,15 @@ const url = "mongodb://127.0.0.1:27017";
 const dbName = "secoms3190";
 const client = new MongoClient(url);
 const db = client.db(dbName);
-await client.connect();
 
-app.get("/details", async (req, res) => {
+app.get("/", async (req, res) => {
   try {
+    await client.connect();
     console.log("Connected to the MongoDB collection for GET all songs");
     const query = {};
-    const route = await db.collection("songs").find(query).toArray();
-    console.log(route);
-    return res.status(200).json(route);
+    const songs = await db.collection("songs").find(query).toArray();
+    console.log(songs);
+    return res.status(200).json(songs);
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
@@ -35,6 +35,7 @@ app.get("/details", async (req, res) => {
 
 app.get("/details/:id", async (req, res) => {
   try {
+    await client.connect();
     console.log("Connected to the MongoDB collection for GET");
     const id = req.params.id;
 
@@ -57,8 +58,54 @@ app.get("/details/:id", async (req, res) => {
   }
 });
 
+app.post("/submission", async (req, res) => {
+  try {
+    await client.connect();
+    const { title, artist, year, genre, image, description, link } = req.body;
+
+    if (
+      !title ||
+      !artist ||
+      !year ||
+      !genre ||
+      !image ||
+      !description ||
+      !link
+    ) {
+      return res.status(400).json({ error: "Missing required information" });
+    }
+
+    if (isNaN(Number(year)) || Number(year) <= 0) {
+      return res.status(400).json({ error: "Invalid year value" });
+    }
+
+    const newSong = {
+      title,
+      artist,
+      year,
+      genre,
+      image,
+      description,
+      link,
+    };
+
+    console.log("Connected to the MongoDB collection for POST new song");
+
+    const result = await db.collection("songs").insertOne(newSong);
+    console.log(result);
+
+    return res.status(201).json({
+      message: "Successfully added new song!",
+      song: { _id: result.insertedId, ...newSong },
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
 app.put("/details/:id", async (req, res) => {
   try {
+    await client.connect();
     const id = parseInt(req.params.id);
 
     console.log("Connected to the MongoDB collection for UPDATE");
