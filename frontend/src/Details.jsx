@@ -11,13 +11,13 @@ function Details() {
   const [loading, setLoading] = useState(true);
   const [song, setSong] = useState(null);
   const [error, setError] = useState(null);
+  const [songId, setSongId] = useState(0);
 
   const admin = searchParams.get("admin") === "true";
-  var songId = 0;
 
   useEffect(() => {
     const id = searchParams.get("id");
-    songId = id;
+    setSongId(id);
     if (!id) {
       setError("No song ID provided");
       setLoading(false);
