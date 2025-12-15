@@ -4,6 +4,7 @@ import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import { useAuth } from "./AuthContext.jsx";
+import React from "react";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 
