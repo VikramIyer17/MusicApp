@@ -1,3 +1,9 @@
+/*
+This document was made by Ethan Worlton, but was later merged into server.js to consolidate backend code.
+This file remains as proof of the work I put in.
+
+
+
 var fs = require("fs");
 var express = require("express");
 var app = express();
@@ -145,3 +151,4 @@ app.put("/details/:id", async (req, res) => {
     return res.status(500).json({ error: err.message });
   }
 });
+*/

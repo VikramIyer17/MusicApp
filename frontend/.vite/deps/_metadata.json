@@ -1,0 +1,112 @@
+{
+  "hash": "9465cab3",
+  "configHash": "3bc5b978",
+  "lockfileHash": "728285b1",
+  "browserHash": "d3796eaf",
+  "optimized": {
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "0667d8ce",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "9aa3ca2e",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "7ff6ac98",
+      "needsInterop": false
+    },
+    "react-bootstrap": {
+      "src": "../../node_modules/react-bootstrap/esm/index.js",
+      "file": "react-bootstrap.js",
+      "fileHash": "d8c526c7",
+      "needsInterop": false
+    },
+    "react-bootstrap/Button": {
+      "src": "../../node_modules/react-bootstrap/esm/Button.js",
+      "file": "react-bootstrap_Button.js",
+      "fileHash": "d8c34136",
+      "needsInterop": false
+    },
+    "react-bootstrap/Card": {
+      "src": "../../node_modules/react-bootstrap/esm/Card.js",
+      "file": "react-bootstrap_Card.js",
+      "fileHash": "4a4547cb",
+      "needsInterop": false
+    },
+    "react-bootstrap/Container": {
+      "src": "../../node_modules/react-bootstrap/esm/Container.js",
+      "file": "react-bootstrap_Container.js",
+      "fileHash": "601fb62d",
+      "needsInterop": false
+    },
+    "react-bootstrap/Row": {
+      "src": "../../node_modules/react-bootstrap/esm/Row.js",
+      "file": "react-bootstrap_Row.js",
+      "fileHash": "5e24af24",
+      "needsInterop": false
+    },
+    "react-bootstrap/Col": {
+      "src": "../../node_modules/react-bootstrap/esm/Col.js",
+      "file": "react-bootstrap_Col.js",
+      "fileHash": "4d4b0cb7",
+      "needsInterop": false
+    },
+    "react-bootstrap/Carousel": {
+      "src": "../../node_modules/react-bootstrap/esm/Carousel.js",
+      "file": "react-bootstrap_Carousel.js",
+      "fileHash": "37717564",
+      "needsInterop": false
+    },
+    "react-bootstrap/Form": {
+      "src": "../../node_modules/react-bootstrap/esm/Form.js",
+      "file": "react-bootstrap_Form.js",
+      "fileHash": "b340fe2c",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-FWPK6CL6": {
+      "file": "chunk-FWPK6CL6.js"
+    },
+    "chunk-7RVDYSBV": {
+      "file": "chunk-7RVDYSBV.js"
+    },
+    "chunk-ZYEMQSJK": {
+      "file": "chunk-ZYEMQSJK.js"
+    },
+    "chunk-UJXRDV4X": {
+      "file": "chunk-UJXRDV4X.js"
+    },
+    "chunk-WANUJQVE": {
+      "file": "chunk-WANUJQVE.js"
+    },
+    "chunk-SA72QV4G": {
+      "file": "chunk-SA72QV4G.js"
+    },
+    "chunk-GH2YG2XU": {
+      "file": "chunk-GH2YG2XU.js"
+    },
+    "chunk-ICEEJQFS": {
+      "file": "chunk-ICEEJQFS.js"
+    },
+    "chunk-IVBYW4SD": {
+      "file": "chunk-IVBYW4SD.js"
+    },
+    "chunk-IGGJ67VT": {
+      "file": "chunk-IGGJ67VT.js"
+    },
+    "chunk-WGK77NPF": {
+      "file": "chunk-WGK77NPF.js"
+    },
+    "chunk-C7CLCYJX": {
+      "file": "chunk-C7CLCYJX.js"
+    }
+  }
+}
