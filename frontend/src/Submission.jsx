@@ -129,7 +129,6 @@ function Submission() {
       </Form>
     );
   } else if (confSubmission === 201) {
-    console.log("it worked");
     UI = <h2>Submission successful! Thank you for your contribution!</h2>;
   } else if (confSubmission === 400) {
     UI = <h2>Submission failed! Missing or invalid information!</h2>;
