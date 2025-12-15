@@ -1,10 +1,8 @@
-/* Page container */
 .music-profile-container {
-    background: linear-gradient(160deg, #121212, #1a1a1a, #000);
+    background: linear-gradient(160deg, #121212, #1a1a1a);
     min-height: 100vh;
     padding: 40px;
     color: white;
-    font-family: "Inter", sans-serif;
 }
 
 /* Header */
@@ -13,60 +11,46 @@
 }
 .music-profile-header h1 {
     font-size: 42px;
-    font-weight: 700;
 }
 .music-profile-header p {
     color: #b3b3b3;
-    font-size: 18px;
 }
 
-/* Glass card */
+/* Grid layout */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Card */
 .music-card {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(10px);
-    border-radius: 20px;
-    padding: 30px;
-    margin-bottom: 40px;
+    border-radius: 18px;
+    padding: 25px;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .music-card h2 {
-    margin-bottom: 20px;
-    font-size: 26px;
-}
-
-/* Info rows */
-.music-info .info-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.info-row span {
-    color: #b3b3b3;
-}
-
-/* Activity section */
-.music-section h3 {
-    font-size: 24px;
     margin-bottom: 15px;
+    font-size: 24px;
 }
 
-.music-section ul {
+/* Lists */
+.music-card ul {
     list-style: none;
     padding: 0;
 }
 
-.music-section ul li {
+.music-card li {
     padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     color: #ddd;
 }
 
 /* Hover effect */
-.music-card:hover,
-.music-section ul li:hover {
-    background: rgba(255, 255, 255, 0.08);
+.music-card li:hover {
+    color: #1db954; /* Spotify green */
     cursor: pointer;
 }

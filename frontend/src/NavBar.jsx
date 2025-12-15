@@ -35,6 +35,7 @@ export default function NavBar() {
                     <span className="nav-username">{user.username} ({user.role})</span>
                     <button className="linkish" onClick={handleLogout}>Logout</button>
                 </>}
+                <Link to = "/details">Details</Link>
             </div>
         </nav>
     );

@@ -1,40 +1,37 @@
-import React from "react";
-import { useAuth } from "./AuthContext.jsx";
-import "./profile.css"; // <-- make sure this file exists
+import { useEffect, useState } from "react";
+import { useAuth } from "./AuthContext";
+import "./profile.css";
 
 export default function ProfilePage() {
     const { user } = useAuth();
+    const [profile, setProfile] = useState(null);
+
+    useEffect(() => {
+        fetch(`http://localhost:5000/api/profile/${user.email}`)
+            .then(res => res.json())
+            .then(data => setProfile(data));
+    }, []);
+
+    if (!profile) return <p>Loading...</p>;
 
     return (
         <div className="music-profile-container">
-            <div className="music-profile-header">
-                <h1>🎧 Your Music Profile</h1>
-                <p>Welcome back, {user?.email.split("@")[0]}</p>
-            </div>
+            <h1>🎵 Your Music Profile</h1>
 
-            <div className="music-card">
-                <h2>Account Details</h2>
+            <section>
+                <h3>Recently Played</h3>
+                <ul>{profile.viewHistory.map((s,i)=><li key={i}>{s}</li>)}</ul>
+            </section>
 
-                <div className="music-info">
-                    <div className="info-row">
-                        <span>Email</span>
-                        <strong>{user?.email}</strong>
-                    </div>
-                    <div className="info-row">
-                        <span>Role</span>
-                        <strong>{user?.role}</strong>
-                    </div>
-                </div>
-            </div>
+            <section>
+                <h3>Your Playlists</h3>
+                <ul>{profile.playlists.map((p,i)=><li key={i}>{p}</li>)}</ul>
+            </section>
 
-            <div className="music-section">
-                <h3>Your Activity</h3>
-                <ul>
-                    <li>Recently Played Tracks</li>
-                    <li>Recommended Playlists</li>
-                    <li>Favorite Artists</li>
-                </ul>
-            </div>
+            <section>
+                <h3>Favorites</h3>
+                <ul>{profile.favorites.map((f,i)=><li key={i}>{f}</li>)}</ul>
+            </section>
         </div>
     );
 }
