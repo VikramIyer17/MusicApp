@@ -2,51 +2,65 @@ import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Profilepage from "./Profilepage";
 import NavBar from "./NavBar";
-import { useAuth } from './AuthContext.jsx';
-import {ThemeProvider} from "react-bootstrap";
-import LoginPage from "./LoginPage";  // <-- FIX
+import { useAuth } from "./AuthContext.jsx";
+import { ThemeProvider } from "react-bootstrap";
+import LoginPage from "./LoginPage"; // <-- FIX
+import Home from "./Home.jsx";
+import Details from "./Details.jsx";
+import Submission from "./Submission.jsx";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 function ProtectedRoute({ children, requiredRole }) {
-    const { user } = useAuth();
+  const { user } = useAuth();
 
-    if (!user) {
-        return <Navigate to="/login" replace />;
-    }
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
 
-    if (requiredRole && user.role !== requiredRole) {
-        return <h2>Not Authorized</h2>;
-    }
+  if (requiredRole && user.role !== requiredRole) {
+    return <h2>Not Authorized</h2>;
+  }
 
-    return children;
+  return children;
 }
 
 export default function App() {
-    return (
-        <BrowserRouter>
-            <NavBar />
-            <div className="container">
-                <Routes>
-                    <Route path="/login" element={<LoginPage />} />
-                    <Route
-                        path="/admin"
-                        element={
-                            <ProtectedRoute requiredRole="admin">
-                                <Profilepage />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/user"
-                        element={
-                            <ProtectedRoute requiredRole="user">
-                                <Profilepage />
-                            </ProtectedRoute>
-                        }
-                    />
-                    {/* fallback */}
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-            </div>
-        </BrowserRouter>
-    );
+  return (
+    <BrowserRouter>
+      <NavBar />
+      <div className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/details" element={<Details />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/submission"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <Submission />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <Profilepage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/user"
+            element={
+              <ProtectedRoute requiredRole="user">
+                <Profilepage />
+              </ProtectedRoute>
+            }
+          />
+          {/* fallback */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
 }
