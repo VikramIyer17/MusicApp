@@ -68,9 +68,30 @@ function Submission() {
           }
         );
       }
+    } else if (type === "playlistCreate") {
+      if (!playlist) {
+        alert("Please enter a playlist name.");
+      }
+
+      const response = await fetch(
+        `http://localhost:8081/api/playlists/create/${user.email}/${playlist}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email: user.email, playlistName: playlist }),
+        }
+      );
+      if (response.status === 201) {
+        alert("Playlist created successfully!");
+      } else if (response.status === 409) {
+        alert("Playlist already exists!");
+      }
+      return;
     } else if (type === "playlist") {
       if (!playlist) {
-        alert("Please provide a playlist name.");
+        alert("Please enter a playlist name.");
       }
 
       const response = await fetch(
@@ -83,6 +104,11 @@ function Submission() {
           body: JSON.stringify({ songId: songId }),
         }
       );
+      if (response.status === 200) {
+        alert("Song added to playlist!");
+      } else {
+        alert("Failed to add song to playlist.");
+      }
     } else {
       var song = {
         title: songName,
@@ -130,7 +156,7 @@ function Submission() {
         </Form>
       );
     }
-  } else if (type === "playlist") {
+  } else if (type === "playlist" || type === "playlistCreate") {
     return (
       <Form>
         <Form.Group className="mb-3" controlId="review">
