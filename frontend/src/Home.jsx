@@ -131,8 +131,17 @@ function Home() {
           </Carousel.Item>
         ))}
       </Carousel>
+    </>
+  );
+}
 
-      <h2 style={{ marginTop: "50px" }}>Your Favorites</h2>
+export default Home;
+
+/*
+Due to wanting more visual distinction between Home Page and Personal Page, this was all cut. 
+Future version might see this later, so kept in case of later use.
+
+<h2 style={{ marginTop: "50px" }}>Your Favorites</h2>
       {!user ? (
         <div>
           <p style={{ textAlign: "center" }}>
@@ -207,10 +216,19 @@ function Home() {
       ) : (
         <>
           {playlists.length === 0 ? (
-            <p style={{ textAlign: "center" }}>
-              You have no playlists yet. Go to a song's details page to add it
-              to a playlist!
-            </p>
+            <>
+              <p style={{ textAlign: "center" }}>
+                You have no playlists yet. Click this button to make a new
+                playlist!
+              </p>
+              <Button
+                style={{ textAlign: "center" }}
+                variant="primary"
+                href="/"
+              >
+                Create Playlist
+              </Button>
+            </>
           ) : (
             <Carousel
               data-bs-theme="dark"
@@ -260,9 +278,4 @@ function Home() {
             </Carousel>
           )}
         </>
-      )}
-    </>
-  );
-}
-
-export default Home;
+      )}*/

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import "./profile.css";
+import React from "react";
 
 export default function ProfilePage() {
-    const { user } = useAuth();
-    const [profile, setProfile] = useState(null);
+  const { user } = useAuth();
+  const [profile, setProfile] = useState(null);
 
     useEffect(() => {
         if (!user) return;
@@ -17,9 +18,9 @@ export default function ProfilePage() {
     if (!user) return <p>Not logged in</p>;
     if (!profile) return <p>Loading...</p>;
 
-    return (
-        <div className="music-profile-container">
-            <h1>🎵 Your Music Profile</h1>
+  return (
+    <div className="music-profile-container">
+      <h1>🎵 Your Music Profile</h1>
 
             <section>
                 <h3>Recently Played</h3>

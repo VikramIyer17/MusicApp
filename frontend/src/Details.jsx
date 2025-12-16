@@ -6,6 +6,7 @@ import Card from "react-bootstrap/Card";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
+import { useAuth } from "./AuthContext.jsx";
 
 function Details() {
   const [searchParams, setParams] = useSearchParams();
@@ -14,13 +15,12 @@ function Details() {
   const [error, setError] = useState(null);
   const [songId, setSongId] = useState(0);
 
-  const admin = searchParams.get("admin") === "true";
-
   useEffect(() => {
     const id = searchParams.get("id");
     setSongId(id);
     if (!id) {
-      setError("No song ID provided");
+      setParams({ id: 1 });
+      setError("No song ID provided. Please refresh.");
       setLoading(false);
       return;
     }
@@ -55,6 +55,43 @@ function Details() {
     );
   }
 
+  const { user } = useAuth();
+
+  async function handleFavorite() {
+    const response = await fetch(
+      `http://localhost:8081/api/profile/${user.email}`
+    );
+    const data = await response.json();
+    const favorites = data.favorites;
+    if (!favorites.includes(parseInt(songId))) {
+      var song = { id: parseInt(songId) };
+      const res = await fetch(
+        `http://localhost:8081/api/favorites/${user.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(song),
+        }
+      );
+      return res;
+    } else {
+      var song = { id: parseInt(songId) };
+      const res = await fetch(
+        "http://localhost:8081/api/favorites/" + user.email,
+        {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(song),
+        }
+      );
+      return res;
+    }
+  }
+
   return (
     <>
       <Container className="mt-3">
@@ -76,7 +113,20 @@ function Details() {
               <p>{song.description || "No description available"}</p>
               {song.link && <a href={song.link}>Take a listen!</a>}
             </Card.Text>
-            {admin && (
+            {user && (
+              <Button variant="warning" onClick={() => handleFavorite()}>
+                Add to Favorites
+              </Button>
+            )}
+            {user && (
+              <Button
+                variant="primary"
+                href={`/submission?type=playlist&songId=${songId}`}
+              >
+                Add to Playlist
+              </Button>
+            )}
+            {user && user.role === "admin" && (
               <Button variant="primary" href="/home">
                 Edit Song Details
               </Button>
@@ -119,7 +169,18 @@ function Details() {
           </Col>
         </Row>
       </Container>
-      {admin && (
+      {user && (
+        <Container className="d-flex justify-content-end">
+          <Button
+            className="mt-3 ms-auto"
+            variant="primary"
+            href={"/submission?type=review&songId=" + songId}
+          >
+            Leave Review
+          </Button>
+        </Container>
+      )}
+      {user && user.role === "admin" && (
         <Container className="d-flex justify-content-end">
           <Button className="mt-3 ms-auto" variant="primary" href="/home">
             Edit Reviews
