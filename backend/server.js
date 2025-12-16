@@ -85,6 +85,7 @@ app.post("/auth/signup", async (req, res) => {
 // PROFILE / USERS
 // =======================
 app.get("/api/profile/:email", async (req, res) => {
+  console.log("Fetching profile for:", req.params.email);
   const user = await User.findOne({ email: req.params.email });
   res.json(user);
 });
@@ -92,6 +93,76 @@ app.get("/api/profile/:email", async (req, res) => {
 app.get("/api/users", async (req, res) => {
   const users = await User.find({}, "email role");
   res.json(users);
+});
+
+app.post("/api/playlists/:email/:playlistName", async (req, res) => {
+  try {
+    const { songId } = req.body;
+    if (!songId || Object.keys(songId).length === 0) {
+      return res
+        .status(400)
+        .json({ error: "Missing information for adding to playlist" });
+    }
+    if (!req.params.email || !req.params.playlistName) {
+      return res
+        .status(400)
+        .json({ error: "Missing email or playlist name in parameters" });
+    }
+
+    await User.updateOne(
+      { email: req.params.email, "playlists.name": req.params.playlistName },
+      { $addToSet: { "playlists.$.songs": songId } }
+    );
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+  return res.status(200).json({ success: true });
+});
+
+app.post("/api/favorites/:email", async (req, res) => {
+  try {
+    const { songId } = req.body;
+
+    if (!songId) {
+      return res
+        .status(400)
+        .json({ error: "No Request Information received." });
+    }
+
+    if (!req.params.email) {
+      return res.status(400).json({ error: "Missing Email." });
+    }
+
+    await User.updateOne(
+      { email: req.params.email },
+      { $addToSet: { favorites: songId } }
+    );
+
+    return res.status(200).json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete("/api/favorites/:email", async (req, res) => {
+  try {
+    const { songId } = req.body;
+    if (!songId) {
+      return res
+        .status(400)
+        .json({ error: "No Request Information received." });
+    }
+    if (!req.params.email) {
+      return res.status(400).json({ error: "Missing Email." });
+    }
+    await User.updateOne(
+      { email: req.params.email },
+      { $pull: { favorites: songId } }
+    );
+    return res.status(200).json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
 });
 
 // =======================
