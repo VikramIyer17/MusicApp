@@ -85,8 +85,8 @@ app.post("/api/playlists/:email", async (req, res) => {
   const { name } = req.body;
 
   await User.updateOne(
-      { email: req.params.email },
-      { $addToSet: { playlists: { name, songs: [] } } }
+    { email: req.params.email },
+    { $addToSet: { playlists: { name, songs: [] } } }
   );
 
   res.json({ success: true });
@@ -97,13 +97,12 @@ app.post("/api/playlists/:email/:playlistName", async (req, res) => {
   const { songId } = req.body;
 
   await User.updateOne(
-      { email: req.params.email, "playlists.name": req.params.playlistName },
-      { $addToSet: { "playlists.$.songs": songId } }
+    { email: req.params.email, "playlists.name": req.params.playlistName },
+    { $addToSet: { "playlists.$.songs": songId } }
   );
 
   res.json({ success: true });
 });
-
 
 // =======================
 // PROFILE / USERS
@@ -141,6 +140,36 @@ app.post("/api/playlists/:email/:playlistName", async (req, res) => {
     return res.status(500).json({ error: err.message });
   }
   return res.status(200).json({ success: true });
+});
+
+app.post("/api/playlists/create/:email/:playlistName", async (req, res) => {
+  try {
+    const { email, playlistName } = req.params;
+
+    if (!email || !playlistName) {
+      return res.status(400).json({ error: "Missing email or playlist name" });
+    }
+
+    const existingPlaylist = await User.findOne({
+      email: email,
+      "playlists.name": playlistName,
+    });
+
+    if (existingPlaylist) {
+      return res
+        .status(409)
+        .json({ error: `Playlist named '${playlistName}' already exists` });
+    }
+
+    await User.updateOne(
+      { email: email },
+      { $push: { playlists: { name: playlistName, songs: [] } } }
+    );
+
+    return res.status(201).json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
 });
 
 app.post("/api/favorites/:email", async (req, res) => {
@@ -183,6 +212,31 @@ app.delete("/api/favorites/:email", async (req, res) => {
       { email: req.params.email },
       { $pull: { favorites: songId } }
     );
+    return res.status(200).json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/api/history/:email", async (req, res) => {
+  try {
+    const { songId } = req.body;
+
+    if (!songId) {
+      return res
+        .status(400)
+        .json({ error: "No Request Information received." });
+    }
+
+    if (!req.params.email) {
+      return res.status(400).json({ error: "Missing Email." });
+    }
+
+    await User.updateOne(
+      { email: req.params.email },
+      { $push: { history: songId } }
+    );
+
     return res.status(200).json({ success: true });
   } catch (err) {
     return res.status(500).json({ error: err.message });

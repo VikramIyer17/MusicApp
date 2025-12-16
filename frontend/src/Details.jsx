@@ -56,6 +56,17 @@ function Details() {
   }
 
   const { user } = useAuth();
+  async function addToHistory() {
+    const res = await fetch(`http://localhost:8081/api/history/${user.email}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ songId: parseInt(songId) }),
+    });
+  }
+  addToHistory();
+  console.log(user.history);
 
   async function handleFavorite() {
     const response = await fetch(
@@ -72,10 +83,14 @@ function Details() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(song),
+          body: JSON.stringify({ songId: parseInt(songId) }),
         }
       );
-      return res;
+      if (res.ok) {
+        alert("Song added to favorites!");
+      } else {
+        alert("Failed to add song to favorites, an error occured.");
+      }
     } else {
       var song = { id: parseInt(songId) };
       const res = await fetch(
