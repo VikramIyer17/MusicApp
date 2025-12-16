@@ -81,6 +81,30 @@ app.post("/auth/signup", async (req, res) => {
   res.json({ success: true });
 });
 
+app.post("/api/playlists/:email", async (req, res) => {
+  const { name } = req.body;
+
+  await User.updateOne(
+      { email: req.params.email },
+      { $addToSet: { playlists: { name, songs: [] } } }
+  );
+
+  res.json({ success: true });
+});
+
+// ADD SONG TO PLAYLIST
+app.post("/api/playlists/:email/:playlistName", async (req, res) => {
+  const { songId } = req.body;
+
+  await User.updateOne(
+      { email: req.params.email, "playlists.name": req.params.playlistName },
+      { $addToSet: { "playlists.$.songs": songId } }
+  );
+
+  res.json({ success: true });
+});
+
+
 // =======================
 // PROFILE / USERS
 // =======================
