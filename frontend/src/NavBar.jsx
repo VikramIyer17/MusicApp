@@ -1,6 +1,6 @@
-import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from './AuthContext.jsx'
+import { useAuth } from "./AuthContext";
+import "./NavBar.css";
 
 export default function NavBar() {
     const { user, logout } = useAuth();
@@ -12,30 +12,40 @@ export default function NavBar() {
     };
 
     return (
-        <nav className="nav">
+        <nav className="navbar">
+            {/* LEFT */}
             <div className="nav-left">
-                <Link to="/">Project</Link>
+                <Link className="nav-logo" to="/">🎵 MusicApp</Link>
             </div>
+
+            {/* RIGHT */}
             <div className="nav-right">
-                {!user && <>
-                    <Link to="/login">Login</Link>
-                    <Link to="/signup">Signup</Link>
-                </>}
-                {user && user.role === "user" && <>
-                    <Link to="/">Home</Link>
-                </>}
-                {user?.role === "admin" && (
-                    <Link to="/admin">Admin</Link>
+                {!user && (
+                    <>
+                        <Link to="/login">Login</Link>
+                        <Link to="/signup">Signup</Link>
+                    </>
                 )}
 
                 {user && (
-                    <span>{user.email} ({user.role})</span>
+                    <>
+                        <Link to="/">Home</Link>
+                        <Link to="/profile">Profile</Link>
+                        <Link to="/details">Songs</Link>
+
+                        {user.role === "admin" && (
+                            <Link to="/admin">Admin</Link>
+                        )}
+
+                        <span className="nav-user">
+              {user.email}
+            </span>
+
+                        <button className="logout-btn" onClick={handleLogout}>
+                            Logout
+                        </button>
+                    </>
                 )}
-                {user && <>
-                    <span className="nav-username">{user.username} ({user.role})</span>
-                    <button className="linkish" onClick={handleLogout}>Logout</button>
-                </>}
-                <Link to = "/details">Details</Link>
             </div>
         </nav>
     );

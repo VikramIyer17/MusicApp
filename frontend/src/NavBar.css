@@ -1,0 +1,45 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #121212;
+    color: white;
+}
+
+.nav-left .nav-logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #1db954;
+    text-decoration: none;
+}
+
+.nav-right a {
+    margin-right: 15px;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-right a:hover {
+    text-decoration: underline;
+}
+
+.nav-user {
+    margin-right: 12px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.logout-btn {
+    background: none;
+    border: 1px solid #1db954;
+    color: #1db954;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.logout-btn:hover {
+    background: #1db954;
+    color: black;
+}

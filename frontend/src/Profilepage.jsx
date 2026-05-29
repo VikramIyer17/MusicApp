@@ -10,7 +10,7 @@ export default function ProfilePage() {
   useEffect(() => {
     if (!user) return;
 
-    fetch(`http://localhost:5000/api/profile/${user.email}`)
+    fetch(`http://localhost:8081/api/profile/${user.email}`)
       .then((res) => res.json())
       .then((data) => setProfile(data));
   }, [user]);

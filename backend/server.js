@@ -21,9 +21,9 @@ app.use(bodyParser.json());
 // MONGOOSE (USERS / AUTH)
 // =======================
 mongoose
-  .connect("mongodb://127.0.0.1:27017/coms319finalproject")
-  .then(() => console.log("✅ Mongoose connected (fp DB)"))
-  .catch((err) => console.error(err));
+    .connect("mongodb://127.0.0.1:27017/coms319finalproject")
+    .then(() => console.log("✅ Mongoose connected (fp DB)"))
+    .catch((err) => console.error(err));
 
 // =======================
 // MONGODB NATIVE (SONGS)
@@ -60,46 +60,27 @@ app.post("/auth/signup", async (req, res) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
-    return res.status(400).json({ message: "Missing fields" });
+    return res.status(400).json({ error: "Missing fields" });
   }
 
   const exists = await User.findOne({ email });
   if (exists) {
-    return res.status(400).json({ message: "Email already exists" });
+    return res.status(400).json({ error: "Email already exists" });
   }
 
   const newUser = new User({
     email,
     password,
     role: "user",
-    viewHistory: [],
-    playlists: [],
-    favorites: [],
+    playlists: [
+      {
+        name: "My Favorites",
+        songs: []
+      }
+    ]
   });
 
   await newUser.save();
-  res.json({ success: true });
-});
-
-app.post("/api/playlists/:email", async (req, res) => {
-  const { name } = req.body;
-
-  await User.updateOne(
-    { email: req.params.email },
-    { $addToSet: { playlists: { name, songs: [] } } }
-  );
-
-  res.json({ success: true });
-});
-
-// ADD SONG TO PLAYLIST
-app.post("/api/playlists/:email/:playlistName", async (req, res) => {
-  const { songId } = req.body;
-
-  await User.updateOne(
-    { email: req.params.email, "playlists.name": req.params.playlistName },
-    { $addToSet: { "playlists.$.songs": songId } }
-  );
 
   res.json({ success: true });
 });
@@ -108,7 +89,6 @@ app.post("/api/playlists/:email/:playlistName", async (req, res) => {
 // PROFILE / USERS
 // =======================
 app.get("/api/profile/:email", async (req, res) => {
-  console.log("Fetching profile for:", req.params.email);
   const user = await User.findOne({ email: req.params.email });
   res.json(user);
 });
@@ -116,131 +96,6 @@ app.get("/api/profile/:email", async (req, res) => {
 app.get("/api/users", async (req, res) => {
   const users = await User.find({}, "email role");
   res.json(users);
-});
-
-app.post("/api/playlists/:email/:playlistName", async (req, res) => {
-  try {
-    const { songId } = req.body;
-    if (!songId || Object.keys(songId).length === 0) {
-      return res
-        .status(400)
-        .json({ error: "Missing information for adding to playlist" });
-    }
-    if (!req.params.email || !req.params.playlistName) {
-      return res
-        .status(400)
-        .json({ error: "Missing email or playlist name in parameters" });
-    }
-
-    await User.updateOne(
-      { email: req.params.email, "playlists.name": req.params.playlistName },
-      { $addToSet: { "playlists.$.songs": songId } }
-    );
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-  return res.status(200).json({ success: true });
-});
-
-app.post("/api/playlists/create/:email/:playlistName", async (req, res) => {
-  try {
-    const { email, playlistName } = req.params;
-
-    if (!email || !playlistName) {
-      return res.status(400).json({ error: "Missing email or playlist name" });
-    }
-
-    const existingPlaylist = await User.findOne({
-      email: email,
-      "playlists.name": playlistName,
-    });
-
-    if (existingPlaylist) {
-      return res
-        .status(409)
-        .json({ error: `Playlist named '${playlistName}' already exists` });
-    }
-
-    await User.updateOne(
-      { email: email },
-      { $push: { playlists: { name: playlistName, songs: [] } } }
-    );
-
-    return res.status(201).json({ success: true });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-});
-
-app.post("/api/favorites/:email", async (req, res) => {
-  try {
-    const { songId } = req.body;
-
-    if (!songId) {
-      return res
-        .status(400)
-        .json({ error: "No Request Information received." });
-    }
-
-    if (!req.params.email) {
-      return res.status(400).json({ error: "Missing Email." });
-    }
-
-    await User.updateOne(
-      { email: req.params.email },
-      { $addToSet: { favorites: songId } }
-    );
-
-    return res.status(200).json({ success: true });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-});
-
-app.delete("/api/favorites/:email", async (req, res) => {
-  try {
-    const { songId } = req.body;
-    if (!songId) {
-      return res
-        .status(400)
-        .json({ error: "No Request Information received." });
-    }
-    if (!req.params.email) {
-      return res.status(400).json({ error: "Missing Email." });
-    }
-    await User.updateOne(
-      { email: req.params.email },
-      { $pull: { favorites: songId } }
-    );
-    return res.status(200).json({ success: true });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-});
-
-app.post("/api/history/:email", async (req, res) => {
-  try {
-    const { songId } = req.body;
-
-    if (!songId) {
-      return res
-        .status(400)
-        .json({ error: "No Request Information received." });
-    }
-
-    if (!req.params.email) {
-      return res.status(400).json({ error: "Missing Email." });
-    }
-
-    await User.updateOne(
-      { email: req.params.email },
-      { $push: { history: songId } }
-    );
-
-    return res.status(200).json({ success: true });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
 });
 
 // =======================
@@ -287,13 +142,13 @@ app.post("/submission", async (req, res) => {
     const { title, artist, year, genre, image, description, link } = req.body;
 
     if (
-      !title ||
-      !artist ||
-      !year ||
-      !genre ||
-      !image ||
-      !description ||
-      !link
+        !title ||
+        !artist ||
+        !year ||
+        !genre ||
+        !image ||
+        !description ||
+        !link
     ) {
       return res.status(400).json({ error: "Missing required information" });
     }
@@ -352,8 +207,8 @@ app.put("/details/:id", async (req, res) => {
     if (link !== undefined) updateData.link = link;
 
     const result = await songsDB
-      .collection("songs")
-      .updateOne({ id: id }, { $set: updateData });
+        .collection("songs")
+        .updateOne({ id: id }, { $set: updateData });
 
     if (result.matchedCount === 0) {
       return res.status(404).json({ error: "No such song found" });
@@ -361,12 +216,109 @@ app.put("/details/:id", async (req, res) => {
 
     const updatedSong = await songsDB.collection("songs").findOne({ id: id });
     return res
-      .status(200)
-      .json({ message: "Song updated successfully", song: updatedSong });
+        .status(200)
+        .json({ message: "Song updated successfully", song: updatedSong });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
 });
+// CREATE PLAYLIST
+app.post("/api/playlists/:email", async (req, res) => {
+  const { name } = req.body;
+
+  await User.updateOne(
+      { email: req.params.email },
+      { $addToSet: { playlists: { name, songs: [] } } }
+  );
+
+  res.json({ success: true });
+});
+
+// ADD SONG TO PLAYLIST
+app.post("/api/playlists/:email/:playlistName", async (req, res) => {
+  const { songId } = req.body;
+
+  await User.updateOne(
+      { email: req.params.email, "playlists.name": req.params.playlistName },
+      { $addToSet: { "playlists.$.songs": songId } }
+  );
+
+  res.json({ success: true });
+});
+
+// app.post("/api/playlists/:email", async (req, res) => {
+//   try {
+//     const { name } = req.body;
+//
+//     if (!name) {
+//       return res.status(400).json({ error: "Playlist name required" });
+//     }
+//
+//     const user = await User.findOne({ email: req.params.email });
+//     if (!user) {
+//       return res.status(404).json({ error: "User not found" });
+//     }
+//
+//     // Prevent duplicate playlist names
+//     const exists = user.playlists.some(p => p.name === name);
+//     if (exists) {
+//       return res.status(400).json({ error: "Playlist already exists" });
+//     }
+//
+//     user.playlists.push({ name, songs: [] });
+//     await user.save();
+//
+//     res.json({ success: true });
+//   } catch (err) {
+//     console.error("Create playlist failed:", err);
+//     res.status(500).json({ error: "Internal server error" });
+//   }
+// });
+// app.delete("/api/playlists/:email/:playlistName/:songId", async (req, res) => {
+//   await User.updateOne(
+//       { email: req.params.email, "playlists.name": req.params.playlistName },
+//       { $pull: { "playlists.$.songs": Number(req.params.songId) } }
+//   );
+//
+//   res.json({ success: true });
+// });
+// app.post("/api/playlists/:email/:playlistName", async (req, res) => {
+//   try {
+//     const { songId } = req.body;
+//
+//     const result = await User.updateOne(
+//         { email: req.params.email, "playlists.name": req.params.playlistName },
+//         { $addToSet: { "playlists.$.songs": songId } } // no duplicates
+//     );
+//
+//     if (result.matchedCount === 0) {
+//       return res.status(404).json({ error: "Playlist not found" });
+//     }
+//
+//     res.json({ success: true });
+//   } catch (err) {
+//     res.status(500).json({ error: "Failed to add song" });
+//   }
+// });
+//
+// // =======================
+// // GET USER PLAYLISTS
+// // =======================
+// app.get("/api/playlists/:email", async (req, res) => {
+//   const user = await User.findOne(
+//       { email: req.params.email },
+//       "playlists"
+//   );
+//   res.json(user.playlists);
+// });
+// app.delete("/api/playlists/:email/:playlistName", async (req, res) => {
+//   await User.updateOne(
+//       { email: req.params.email },
+//       { $pull: { playlists: { name: req.params.playlistName } } }
+//   );
+//
+//   res.json({ success: true });
+// });
 
 // =======================
 // START SERVER
